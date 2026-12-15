@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>商品库存查询 · AI 助手交互 Demo</title>
+  <link rel="stylesheet" href="styles.css?v=20261215-0950">
+  <script src="components/filter-bar.js?v=20261212-1510" defer></script>
+  <script src="components/category-tree.js?v=20261214-0910" defer></script>
+  <script src="components/top-nav.js?v=20261214-0915" defer></script>
+  <script src="components/page-header.js?v=20261214-0920" defer></script>
+  <script src="components/pagination-bar.js?v=20261214-0925" defer></script>
+  <script src="app.js?v=20261215-0950" defer></script>
+</head>
+<body>
+  <div class="app-viewport" id="appViewport">
+    <div class="app-stage" id="appStage">
+      <main class="main-area" id="mainArea">
+        <header class="topbar">
+          <inventory-top-nav id="topNav"></inventory-top-nav>
+        </header>
+
+        <inventory-page-header class="page-header" id="pageHeader"></inventory-page-header>
+
+        <div class="workspace">
+          <aside class="category-panel">
+            <inventory-category-tree id="categoryTree"></inventory-category-tree>
+          </aside>
+
+          <section class="content-panel">
+            <inventory-filter-bar id="productFilterBar"></inventory-filter-bar>
+
+            <div class="table-gap" aria-hidden="true"></div>
+
+            <div class="table-section">
+              <div class="table-scroll">
+                <table class="data-table">
+                  <colgroup>
+                    <col style="width:40px"><col style="width:52px"><col style="width:48px"><col style="width:52px">
+                    <col style="width:200px"><col style="width:80px"><col style="width:80px"><col style="width:100px">
+                    <col style="width:80px"><col style="width:94px"><col style="width:94px"><col style="width:108px">
+                    <col style="width:108px"><col style="width:85px"><col style="width:90px"><col style="width:91px"><col style="width:auto">
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th class="cell-center"><img src="assets/icons/table-settings.svg" alt=""></th>
+                      <th class="cell-center"><img src="assets/icons/checkbox-unchecked.svg" alt=""></th>
+                      <th class="cell-center">操作</th>
+                      <th class="cell-center">图片</th>
+                      <th>商品名称</th>
+                      <th>规格</th>
+                      <th>基本单位</th>
+                      <th>货主</th>
+                      <th>预占量 <img src="assets/icons/sort.svg" alt=""></th>
+                      <th>库存总量 <img src="assets/icons/sort.svg" alt=""></th>
+                      <th>冻结数量 <img src="assets/icons/sort.svg" alt=""></th>
+                      <th>可用库存量 <img src="assets/icons/sort.svg" alt=""></th>
+                      <th>待入库数量 <img src="assets/icons/sort.svg" alt=""></th>
+                      <th>辅助数量</th>
+                      <th>辅助数量二</th>
+                      <th>辅助数量三</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="tableBody"></tbody>
+                  <tr class="table-spacer"><td colspan="17"></td></tr>
+                  <tfoot>
+                    <tr>
+                      <td>合计</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                      <td class="has-value">589</td><td class="has-value">5946.5</td><td class="has-value">60</td><td class="has-value">5297.5</td><td class="has-value">117</td>
+                      <td></td><td></td><td></td><td></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+
+            <inventory-pagination id="pagination"></inventory-pagination>
+          </section>
+        </div>
+
+        <button class="ai-entry ai-entry-compact" id="aiEntryCompact" type="button" aria-label="打开 AI 助手">
+          <img class="ai-robot" src="assets/icons/robot-compact.svg" alt="">
+          <span class="ai-entry-pill">
+            <img class="ai-sparkle" src="assets/icons/sparkle.svg" alt="">
+            <span class="ai-entry-text">AI助手</span>
+          </span>
+        </button>
+      </main>
+
+      <aside class="side-panel message-panel" id="messagePanel" aria-hidden="true">
+        <header class="panel-header">
+          <h2>消息列表</h2>
+          <button class="panel-close" id="closeMessage" type="button" aria-label="关闭消息列表"><img src="assets/icons/close.svg" alt=""></button>
+        </header>
+        <div class="message-list" id="messageList"></div>
+      </aside>
+
+      <aside class="side-panel ai-panel" id="aiPanel" aria-hidden="true">
+        <header class="panel-header ai-header">
+          <button class="ai-back" id="aiBackButton" type="button">
+            <img src="assets/icons/arrow-left-line.svg" alt="">
+            <span>返回</span>
+          </button>
+          <button class="conversation-switch" id="historyButton" type="button">
+            <span id="conversationTitle">新对话</span>
+            <img src="assets/icons/arrow-down-outline.svg" alt="">
+          </button>
+          <div class="ai-header-actions">
+            <button class="panel-icon" id="newChatButton" type="button" aria-label="新建对话"><img src="assets/icons/history.svg" alt=""></button>
+            <button class="panel-close" id="closeAi" type="button" aria-label="关闭 AI 助手"><img src="assets/icons/close.svg" alt=""></button>
+          </div>
+        </header>
+
+        <div class="ai-body">
+          <section class="ai-welcome" id="aiWelcome">
+            <img class="welcome-robot" src="assets/icons/robot-welcome.svg" alt="">
+            <h3 id="welcomeTitle">你好，我是 AI 助手小万！</h3>
+            <p class="welcome-subtitle" id="welcomeSubtitle">软件万事通·AI 操作助手</p>
+            <p id="welcomeBody">功能在哪、怎么用，我来帮你指路，省时省心更省力。不会操作别绕弯，直接问我！</p>
+          </section>
+
+          <section class="ai-chat is-hidden" id="aiChat">
+            <div class="chat-content" id="chatContent">
+              <div class="user-message" id="userMessage">你好！</div>
+              <div class="chat-status"><span>已完成 1 步 · 用时 1s</span><img class="status-arrow" src="assets/icons/arrow-right-line.svg" alt=""></div>
+              <div class="chat-divider"></div>
+              <div class="assistant-message">
+                <h4 id="assistantTitle">你好，我是AI助手小万！</h4>
+                <p id="assistantBody">功能在哪、怎么用，我来帮你指路，省时省心更省力。不会操作别绕弯，直接问我！</p>
+              </div>
+              <div class="chat-footer">
+                <button class="copy-button" id="copyButton" type="button"><img src="assets/icons/copy.svg" alt=""><span>复制</span></button>
+                <span class="chat-date">2026-12-03 23:43</span>
+              </div>
+              <div class="chat-thread" id="chatThread"></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="ai-input-area">
+          <div class="ai-input-box">
+            <textarea id="aiInput" rows="2" placeholder="问 AI 助手，今天需要查哪些数据？"></textarea>
+            <div class="ai-toolbar">
+              <button class="toolbar-button attach-button" id="attachButton" type="button" aria-label="上传附件"><img src="assets/icons/plus-line.svg" alt=""></button>
+              <button class="toolbar-button permission-button" id="permissionButton" type="button"><img src="assets/icons/shield.svg" alt=""><span id="permissionText">自动</span><img class="toolbar-chevron" src="assets/icons/arrow-down-outline.svg" alt=""></button>
+              <button class="toolbar-button link-button" id="linkButton" type="button"><span id="linkText">关联当前页</span><img class="link-icon" id="linkIcon" src="assets/icons/plus-line.svg" alt=""></button>
+              <button class="send-button" id="sendButton" type="button" aria-label="发送"><img src="assets/icons/send.svg" alt=""></button>
+            </div>
+          </div>
+          <p class="ai-disclaimer">内容由 AI 生成，请核实重要信息</p>
+        </div>
+
+        <div class="ai-popover-layer" id="aiPopover"></div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
